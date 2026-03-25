@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ถึงคนพิเศษ 💖</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Kanit", sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: fadeIn 2s ease;
+    }
+
+    h1 {
+        color: #ff4d6d;
+    }
+
+    p {
+        font-size: 18px;
+        color: #333;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        background: #ff4d6d;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff1e4d;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(30px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+        0% {transform: translateY(100vh); opacity: 1;}
+        100% {transform: translateY(-10vh); opacity: 0;}
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>ถึงจี 💖</h1>
+    <p id="message">
+        ขอบคุณที่เข้ามาในชีวิตเรานะ 🥺  
+        อยู่ด้วยกันไปนานๆเลยนะ 💕
+    </p>
+
+    <button onclick="changeMessage()">กดตรงนี้สิ 😊</button>
+</div>
+
+<script>
+function changeMessage() {
+    document.getElementById("message").innerHTML =
+    "เรารักจีนะ 💖<br>รักมากๆเลย 🥰<br>อย่าหายไปไหนนะ!";
+}
+
+// สร้างหัวใจลอยๆ
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
